@@ -295,6 +295,30 @@ def _clean_name(raw):
 # HTTP handler: static files + JSON API
 # ---------------------------------------------------------------------------
 class Handler(SimpleHTTPRequestHandler):
+    # Python's mimetypes reads the Windows registry, and many PCs map .mjs
+    # (and sometimes .js) to text/plain there. Browsers refuse to run module
+    # scripts served as text/plain, so PDF.js never loads and every PDF page
+    # shows blank. Pin the types the app needs so the registry can't win.
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        ".mjs": "text/javascript",
+        ".js": "text/javascript",
+        ".css": "text/css",
+        ".html": "text/html",
+        ".json": "application/json",
+        ".pdf": "application/pdf",
+        ".wasm": "application/wasm",
+        ".svg": "image/svg+xml",
+        ".ftl": "text/plain",
+        ".bcmap": "application/octet-stream",
+    }
+
+    def guess_type(self, path):
+        ext = os.path.splitext(str(path))[1].lower()
+        if ext in self.extensions_map:
+            return self.extensions_map[ext]
+        return super().guess_type(path)
+
     def end_headers(self):
         # never let the webview cache an old version of the app
         self.send_header("Cache-Control", "no-store")
