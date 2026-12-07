@@ -3,7 +3,9 @@ ST185 Celica workshop-library desktop app.
 
 Runs a private local web server (in-process, no console, no-cache headers)
 and shows the shared shell (/index.html) in a native WebView2 window. The
-shell hosts two separate apps in tabs:
+server forces JavaScript MIME types for .js / .mjs so PDF.js can run on
+Windows (registry MIME maps often break module scripts and leave pages
+blank). The shell hosts two separate apps in tabs:
     repair      celica-manual/   factory repair manual   (PDFs in manuals\\)
     electrical  electrical/      wiring diagrams (EWD)   (PDFs in manuals-electrical\\)
 Packaged with PyInstaller into CelicaManual.exe — no browser, no downloads,
@@ -294,11 +296,49 @@ def _clean_name(raw):
 # ---------------------------------------------------------------------------
 # HTTP handler: static files + JSON API
 # ---------------------------------------------------------------------------
+# PDF.js ships as ES modules (.mjs). Chromium / WebView2 refuse to run a
+# module unless Content-Type is a JavaScript MIME type. On Windows, Python's
+# mimetypes often reads the registry and returns text/plain or
+# application/octet-stream for .js / .mjs — the viewer chrome loads, the
+# pages stay blank. Pin the types here so the OS registry cannot break them.
+_JS_MIME = "text/javascript"
+_FORCED_MIME = {
+    ".js": _JS_MIME,
+    ".mjs": _JS_MIME,
+    ".css": "text/css",
+    ".wasm": "application/wasm",
+    ".pdf": "application/pdf",
+    ".json": "application/json",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".woff": "font/woff",
+    ".woff2": "font/woff2",
+    ".ttf": "font/ttf",
+    ".ftl": "text/plain",
+}
+
+
 class Handler(SimpleHTTPRequestHandler):
+    extensions_map = {
+        **getattr(SimpleHTTPRequestHandler, "extensions_map", {}),
+        **_FORCED_MIME,
+    }
+
     def end_headers(self):
         # never let the webview cache an old version of the app
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
+
+    def guess_type(self, path):
+        # Defense in depth: even if a subclass clears extensions_map, keep
+        # PDF.js modules on a JavaScript MIME type.
+        ext = os.path.splitext(path)[1].lower()
+        if ext in _FORCED_MIME:
+            return _FORCED_MIME[ext]
+        return super().guess_type(path)
 
     def log_message(self, *args):  # silence request logging
         pass

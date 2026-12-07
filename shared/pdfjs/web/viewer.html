@@ -29,11 +29,12 @@ See https://github.com/adobe-type-tools/cmap-resources
 
 <!-- This snippet is used in production (included from viewer.html) -->
 <link rel="resource" type="application/l10n" href="locale/locale.json">
-<script src="../build/pdf.mjs" type="module"></script>
+<!-- boot-pdfjs.js loads pdf.mjs / viewer.mjs via blob URLs so a wrong
+     Windows MIME type for .mjs cannot leave the viewer blank. -->
+<script src="boot-pdfjs.js"></script>
 
     <link rel="stylesheet" href="viewer.css">
 
-  <script src="viewer.mjs" type="module"></script>
   </head>
 
   <body tabindex="0">
