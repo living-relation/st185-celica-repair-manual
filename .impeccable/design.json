@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T12:20:00.000Z",
+  "title": "Design System: ST185 Celica Workshop Library",
+  "extensions": {
+    "colorMeta": {
+      "night-bay": {
+        "role": "neutral",
+        "displayName": "Night bay",
+        "canonical": "#0d1117",
+        "tonalRamp": ["#05070a", "#0d1117", "#161b22", "#1c2330", "#2b333f", "#6e7b8a", "#93a1b0", "#e6edf3"]
+      },
+      "tool-panel": {
+        "role": "neutral",
+        "displayName": "Tool panel",
+        "canonical": "#161b22",
+        "tonalRamp": ["#0a0e14", "#12181f", "#161b22", "#1c2330", "#2b333f", "#6e7b8a", "#c5ced6", "#e6edf3"]
+      },
+      "raised-panel": {
+        "role": "neutral",
+        "displayName": "Raised panel",
+        "canonical": "#1c2330",
+        "tonalRamp": ["#0d1117", "#161b22", "#1c2330", "#243044", "#2b333f", "#6e7b8a", "#c5ced6", "#e6edf3"]
+      },
+      "seam": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "canonical": "#2b333f",
+        "tonalRamp": ["#161b22", "#21262d", "#2b333f", "#3d4754", "#55606c", "#93a1b0", "#c5ced6", "#e6edf3"]
+      },
+      "shop-light": {
+        "role": "neutral",
+        "displayName": "Shop light",
+        "canonical": "#e6edf3",
+        "tonalRamp": ["#0d1117", "#2b333f", "#6e7b8a", "#93a1b0", "#c5ced6", "#e6edf3", "#f0f4f8", "#ffffff"]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "#93a1b0",
+        "tonalRamp": ["#2b333f", "#55606c", "#6e7b8a", "#93a1b0", "#b0bcc8", "#c5ced6", "#dce3ea", "#e6edf3"]
+      },
+      "celica-red": {
+        "role": "primary",
+        "displayName": "Celica red",
+        "canonical": "#e5484d",
+        "tonalRamp": ["#3a1416", "#5a1f22", "#8f2e32", "#e5484d", "#ee6b6f", "#ff9a9e", "#ffc9cb", "#ffe8e9"]
+      },
+      "ready-green": {
+        "role": "secondary",
+        "displayName": "Ready green",
+        "canonical": "#3fb950",
+        "tonalRamp": ["#06120a", "#12251a", "#1f4630", "#3fb950", "#7ee2a8", "#a6ebc4", "#d2f6e2", "#eefbf3"]
+      },
+      "link-blue": {
+        "role": "secondary",
+        "displayName": "Link blue",
+        "canonical": "#4493f8",
+        "tonalRamp": ["#14233a", "#182130", "#1b2735", "#25406a", "#4493f8", "#8fbfff", "#c5ddff", "#e8f2ff"]
+      },
+      "diagram-amber": {
+        "role": "secondary",
+        "displayName": "Diagram amber",
+        "canonical": "#e3b341",
+        "tonalRamp": ["#1d1810", "#2b2410", "#3a2e0e", "#5a4600", "#e3b341", "#f0c674", "#ffe08a", "#fff4cc"]
+      },
+      "variant-purple": {
+        "role": "tertiary",
+        "displayName": "Variant purple",
+        "canonical": "#bc8cff",
+        "tonalRamp": ["#2a1c3a", "#43305f", "#6b4f96", "#bc8cff", "#d0b0ff", "#e2ceff", "#f0e6ff", "#faf6ff"]
+      },
+      "chip-slate": {
+        "role": "neutral",
+        "displayName": "Chip slate",
+        "canonical": "#21262d",
+        "tonalRamp": ["#0d1117", "#161b22", "#21262d", "#2b333f", "#55606c", "#93a1b0", "#c5ced6", "#e6edf3"]
+      }
+    },
+    "typographyMeta": {
+      "body": { "displayName": "Body", "purpose": "Default interface text and the search field." },
+      "title": { "displayName": "Title", "purpose": "Shell and app names in the header." },
+      "headline": { "displayName": "Headline", "purpose": "The open section or circuit title." },
+      "card-title": { "displayName": "Card title", "purpose": "Grid card names and primary button text." },
+      "label": { "displayName": "Label", "purpose": "Uppercase rail group names." },
+      "meta": { "displayName": "Meta", "purpose": "Stats, hints, and secondary lines." },
+      "mono": { "displayName": "Mono", "purpose": "Codes, counts, page numbers, file sizes, and the build log." }
+    },
+    "shadows": [
+      { "name": "hover-preview", "value": "0 8px 30px rgba(0,0,0,.55)", "purpose": "Fixed page preview that follows a jump link." },
+      { "name": "suggestion-list", "value": "0 8px 24px rgba(0,0,0,.5)", "purpose": "Replace-page search results under the field." },
+      { "name": "rail-marker", "value": "inset 3px 0 0 #4493f8", "purpose": "Selected repair rail item. Electrical uses #e3b341." },
+      { "name": "tab-marker", "value": "inset 0 3px 0 #e5484d", "purpose": "Active shell tab. Electrical uses #e3b341." }
+    ],
+    "motion": [
+      { "name": "card-hover", "value": "border-color .12s, transform .12s", "purpose": "Grid cards lift 2px and change border color on hover." },
+      { "name": "drop-hover", "value": "border-color .12s, background .12s", "purpose": "Drop zone responds to hover and drag." },
+      { "name": "spin", "value": "spin .8s linear infinite", "purpose": "Build progress spinner." }
+    ],
+    "breakpoints": [
+      { "name": "shell-narrow", "value": "760px" },
+      { "name": "stack-detail", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action, such as rebuild or confirm.",
+      "html": "<button class=\"ds-btn-primary\">Rebuild library</button>",
+      "css": ".ds-btn-primary { display: inline-block; background: #e5484d; color: #fff; padding: 7px 13px; border-radius: 8px; font-weight: 600; font-size: 13px; border: none; cursor: pointer; white-space: nowrap; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; } .ds-btn-primary:hover { filter: brightness(1.08); } .ds-btn-primary:disabled { opacity: .45; cursor: default; filter: none; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on the tool panel.",
+      "html": "<button class=\"ds-btn-ghost\">Cancel</button>",
+      "css": ".ds-btn-ghost { display: inline-block; background: #161b22; border: 1px solid #2b333f; color: #e6edf3; padding: 7px 13px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; } .ds-btn-ghost:hover { filter: brightness(1.08); }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Main search field in either app toolbar.",
+      "html": "<input class=\"ds-search\" placeholder=\"Search procedures, parts, specs…\">",
+      "css": ".ds-search { width: 280px; background: #1c2330; border: 1px solid #2b333f; color: #e6edf3; padding: 9px 12px; border-radius: 8px; font-size: 14px; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; } .ds-search:focus { outline: none; border-color: #4493f8; }"
+    },
+    {
+      "name": "Rail Item",
+      "kind": "nav",
+      "refersTo": "rail-item-active",
+      "description": "Left-rail browse item, shown in the selected state.",
+      "html": "<button class=\"ds-rail\"> <span>Engine</span> <span class=\"ds-count\">24</span> </button>",
+      "css": ".ds-rail { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 206px; text-align: left; padding: 8px 10px; border-radius: 8px; background: #1b2735; color: #e6edf3; border: 1px solid #264056; box-shadow: inset 3px 0 0 #4493f8; cursor: pointer; font-size: 13px; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; } .ds-count { font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace; font-size: 11px; color: #93a1b0; background: #21262d; padding: 1px 6px; border-radius: 9px; }"
+    },
+    {
+      "name": "Grid Card",
+      "kind": "card",
+      "refersTo": "card-grid",
+      "description": "Section or circuit card in the thumbnail grid.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-thumb\">Page preview</div><div class=\"ds-meta\"><div class=\"ds-card-title\">Generator</div><div class=\"ds-sub\">Charging · CH · 4p</div></div></article>",
+      "css": ".ds-card { width: 176px; background: #161b22; border: 1px solid #2b333f; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; color: #e6edf3; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; transition: border-color .12s, transform .12s; } .ds-card:hover { border-color: #4493f8; transform: translateY(-2px); } .ds-thumb { aspect-ratio: 17/22; background: #fff; color: #666; font-size: 11px; display: flex; align-items: center; justify-content: center; } .ds-meta { padding: 8px 10px; } .ds-card-title { font-weight: 600; font-size: 13px; line-height: 1.3; } .ds-sub { color: #93a1b0; font-size: 11px; margin-top: 3px; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Compact mono label for an engine, code, or status.",
+      "html": "<span class=\"ds-badge\">TORQUE TABLE</span>",
+      "css": ".ds-badge { font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace; font-size: 10px; padding: 2px 6px; border-radius: 5px; white-space: nowrap; border: 1px solid #1f4630; background: #12251a; color: #7ee2a8; }"
+    },
+    {
+      "name": "Electrical Chip",
+      "kind": "chip",
+      "refersTo": "chip-on",
+      "description": "Edition or variant choice in the electrical app, shown selected.",
+      "html": "<button class=\"ds-chip\">1993 <span class=\"ds-yr\">EWD</span></button>",
+      "css": ".ds-chip { background: #3a2e0e; border: 1px solid #e3b341; color: #ffe08a; font-size: 12px; padding: 4px 9px; border-radius: 14px; cursor: pointer; white-space: nowrap; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; } .ds-yr { font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace; font-size: 11px; color: #93a1b0; margin-left: 4px; }"
+    },
+    {
+      "name": "Shell Tab",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Active Repair Manual tab in the shell bar.",
+      "html": "<button class=\"ds-tab\"><span class=\"ds-dot\"></span>Repair Manual</button>",
+      "css": ".ds-tab { background: #1c2330; border: 1px solid #2b333f; border-bottom: none; color: #e6edf3; padding: 8px 16px; border-radius: 8px 8px 0 0; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; box-shadow: inset 0 3px 0 #e5484d; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; } .ds-dot { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; display: inline-block; }"
+    },
+    {
+      "name": "Jump Link",
+      "kind": "button",
+      "refersTo": "ref-button",
+      "description": "Related-page link that can show a hover preview.",
+      "html": "<button class=\"ds-ref\">Generator <span class=\"ds-pg\">CH-7</span></button>",
+      "css": ".ds-ref { background: #21262d; border: 1px solid #2b333f; color: #4493f8; font-size: 12px; padding: 5px 9px; border-radius: 6px; cursor: pointer; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; } .ds-ref:hover { border-color: #4493f8; background: #182130; } .ds-pg { font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace; color: #93a1b0; font-size: 11px; margin-left: 5px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Service Bay",
+    "overview": "This is a dark workshop tool for reading factory manuals beside the car. The page scan is the bright object. The chrome around it stays low, dense, and quiet so a technician can search, filter, and jump without the interface competing with the printed page.\n\nThe shell is one dark column: a short header, two tabs, then the active app. Repair Manual marks itself with Celica red. Electrical marks itself with diagram amber, and uses ready green when a car filter is on. Shared surfaces, borders, and type come from one stylesheet, so both apps feel like the same bench.\n\nThe look is flat and bordered. Depth shows up only when something floats above the page: a hover preview, or a search suggestion list. PDF.js keeps its own viewer chrome inside the page pane. That viewer is a reading surface, not a second product style.",
+    "keyCharacteristics": [
+      "Dark bay surfaces with one-pixel seam borders and almost no shadow.",
+      "Celica red for the repair identity and the main action. Diagram amber for the electrical identity.",
+      "Compact system type, with monospace reserved for codes, counts, page numbers, and build logs.",
+      "White page thumbnails sitting on dark cards, so the scan stays the brightest thing on screen."
+    ],
+    "rules": [
+      { "name": "The Scan Stays Brightest Rule", "body": "Page previews sit on white. Chrome stays on the dark panels around them.", "section": "colors" },
+      { "name": "The Two-Tab Identity Rule", "body": "Repair uses Celica red for its active marks. Electrical uses diagram amber for the same marks, and ready green for its filter-on state.", "section": "colors" },
+      { "name": "The Flat Bench Rule", "body": "Resting cards, rails, and buttons have no shadow. A shadow means the element is floating.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep shared color, type, and chrome in the shared theme, using the night-bay palette and seam borders.",
+      "Do keep page thumbnails on white, and keep the surrounding chrome on the dark panels.",
+      "Do use Celica red for repair identity and primary actions, and diagram amber for electrical identity.",
+      "Do use the monospace stack for codes, counts, page numbers, file sizes, and build logs.",
+      "Do keep resting surfaces flat, and use the two floating shadows only for previews and suggestion lists.",
+      "Do keep the repair and electrical apps on the same rail, card, field, and button shapes."
+    ],
+    "donts": [
+      "Don't introduce a light page background for the library chrome. The bay stays dark so the scans stay brightest.",
+      "Don't give ordinary cards, rails, or buttons a drop shadow.",
+      "Don't swap the repair and electrical identity colors.",
+      "Don't restyle the embedded PDF.js viewer as if it were library chrome. It keeps its own reading controls inside the page pane.",
+      "Don't use monospace for ordinary labels and paragraphs. It marks codes and measurements."
+    ]
+  }
+}
