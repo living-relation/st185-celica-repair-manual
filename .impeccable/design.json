@@ -46,6 +46,12 @@
         "canonical": "#e5484d",
         "tonalRamp": ["#3a1416", "#5a1f22", "#8f2e32", "#e5484d", "#ee6b6f", "#ff9a9e", "#ffc9cb", "#ffe8e9"]
       },
+      "action-red": {
+        "role": "primary",
+        "displayName": "Action red",
+        "canonical": "#b4232a",
+        "tonalRamp": ["#3a1416", "#5a1f22", "#8f2e32", "#b4232a", "#e5484d", "#ee6b6f", "#ffc9cb", "#ffe8e9"]
+      },
       "ready-green": {
         "role": "secondary",
         "displayName": "Ready green",
@@ -181,7 +187,7 @@
     "overview": "This is a dark workshop tool for reading factory manuals beside the car. The page scan is the bright object. The chrome around it stays low, dense, and quiet so a technician can search, filter, and jump without the interface competing with the printed page.\n\nThe shell is one dark column: a short header, two tabs, then the active app. Repair Manual marks itself with Celica red. Electrical marks itself with diagram amber, and uses ready green when a car filter is on. Shared surfaces, borders, and type come from one stylesheet, so both apps feel like the same bench.\n\nThe look is flat and bordered. Depth shows up only when something floats above the page: a hover preview, or a search suggestion list. PDF.js keeps its own viewer chrome inside the page pane. That viewer is a reading surface, not a second product style.",
     "keyCharacteristics": [
       "Dark bay surfaces with one-pixel seam borders and almost no shadow.",
-      "Celica red for the repair identity and the main action. Diagram amber for the electrical identity.",
+      "Celica red for the repair identity. Action red for the main action and the repair filter when it is on. Diagram amber for the electrical identity.",
       "Compact system type, with monospace reserved for codes, counts, page numbers, and build logs.",
       "White page thumbnails sitting on dark cards, so the scan stays the brightest thing on screen."
     ],
@@ -193,7 +199,7 @@
     "dos": [
       "Do keep shared color, type, and chrome in the shared theme, using the night-bay palette and seam borders.",
       "Do keep page thumbnails on white, and keep the surrounding chrome on the dark panels.",
-      "Do use Celica red for repair identity and primary actions, and diagram amber for electrical identity.",
+      "Do use Celica red for repair identity, action red for primary actions and the repair filter when it is on, and diagram amber for electrical identity.",
       "Do use the monospace stack for codes, counts, page numbers, file sizes, and build logs.",
       "Do keep resting surfaces flat, and use the two floating shadows only for previews and suggestion lists.",
       "Do keep the repair and electrical apps on the same rail, card, field, and button shapes."
