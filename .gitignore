@@ -23,3 +23,7 @@ celica-manual/build/*.png
 ~$*
 desktop.ini
 Thumbs.db
+
+# Branch checklist (workstation-core)
+TASK.md
+
