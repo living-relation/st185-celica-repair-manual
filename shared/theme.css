@@ -65,6 +65,8 @@ main{flex:1;display:flex;min-height:0}
   border:1px solid transparent;cursor:pointer;margin-bottom:2px;font-size:13px}
 .railbtn:hover{background:var(--panel2);color:var(--txt)}
 .railbtn.active{background:#1b2735;color:var(--txt);border-color:#264056;box-shadow:inset 3px 0 0 var(--blue)}
+.railbtn-rare{color:#6d7a88;font-size:12px}
+.railbtn-rare:hover,.railbtn-rare.active{color:var(--muted)}
 .railbtn .cnt{font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--chip);
   padding:1px 6px;border-radius:9px}
 .content{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}

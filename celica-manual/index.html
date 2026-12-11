@@ -144,7 +144,9 @@ function buildRail(){
      '<span class="cnt">'+Garage.cars().length+'</span></button>';
   h+=placeRail("pins", "Pinned", Memory.pins(APP));
   h+=placeRail("recent", "Recent", Memory.recent(APP));
-  h+='<button class="railbtn" data-view="add"><span>+ Add manuals</span></button>';
+  h+='<div class="railsec">Just in case</div>';
+  h+='<button class="railbtn railbtn-rare" data-view="add" title="The library is already complete. Use this only if something is missing later.">'+
+     '<span>Add missing manuals</span></button>';
   rail.innerHTML=h;
   rail.querySelectorAll("[data-group]").forEach(b=>b.onclick=()=>{
     state.group=b.dataset.group; state.view="grid"; state.sel=null; render();
