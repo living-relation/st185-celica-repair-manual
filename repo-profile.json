@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "stores": [
+    "code",
+    "docs"
+  ],
+  "branch_mode": "integration",
+  "integration_branch": "feat/st185-celica-repair-manual",
+  "base_branch": "main"
+}

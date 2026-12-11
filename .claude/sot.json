@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "name": "repair-library",
+      "paths": ["manuals/library.json", "manuals/*.pdf"],
+      "checks": [],
+      "regenerate": ["python celica-manual/build/build.py"],
+      "derived": ["celica-manual/data/**", "celica-manual/thumbs/**", "celica-manual/SECTION_INDEX.md", "celica-manual/TORQUE_SPECS.md", "celica-manual/CROSS_REFERENCES.md"],
+      "report": "none"
+    },
+    {
+      "name": "electrical-library",
+      "paths": ["manuals-electrical/sources.json", "manuals-electrical/*.pdf"],
+      "checks": [],
+      "regenerate": ["python electrical/build/build_ewd.py"],
+      "derived": ["electrical/data/**", "electrical/thumbs/**", "electrical/circuits/**", "electrical/SYSTEM_INDEX.md"],
+      "report": "none"
+    }
+  ]
+}
