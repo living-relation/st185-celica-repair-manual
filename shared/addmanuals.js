@@ -1,6 +1,7 @@
-// "+ Add manuals" panel shared by both apps: upload with conflict check,
+// "Add missing manuals" panel shared by both apps: upload with conflict check,
 // single-page replacement and library rebuild, all against the local app
 // server's /api endpoints for one app (repair | electrical).
+// The library ships complete; this panel is a rare backup for later finds.
 //
 //   const panel = AddManuals.create({
 //     app: "electrical",                      // X-App target
@@ -32,13 +33,17 @@ window.AddManuals = (function(){
     const $=id=>document.getElementById(id);
 
     function html(){
-      let h='<div class="cbar"><span class="ttl">Add manuals</span>'+
-        '<span class="sub">'+esc(cfg.subtitle||"Drop in extra PDF sections and rebuild the library")+'</span></div>'+
+      let h='<div class="cbar"><span class="ttl">Add missing manuals</span>'+
+        '<span class="sub">'+esc(cfg.subtitle||
+          "The factory manuals are already in the library. Use this only if something is missing later.")+
+        '</span></div>'+
         '<div class="addwrap">';
       h+='<div class="card" id="apinote" style="display:none"><h3>Heads up</h3><div class="inner">'+
         '<p class="note">Adding manuals needs the app server. Close this window and run '+
-        '<b>CelicaManual.exe</b>, then open “+ Add manuals” again.</p></div></div>';
+        '<b>CelicaManual.exe</b>, then open “Add missing manuals” again.</p></div></div>';
       h+='<div class="card"><h3>1 · Add PDFs</h3><div class="inner">'+
+        '<p class="hint" style="margin:0 0 10px">Keep this closed for normal use. Open it only when you find a '+
+        'manual or page that is not already in the library.</p>'+
         '<button type="button" class="dropzone" id="drop">Drag &amp; drop PDF files here<br>or <b>click to browse</b></button>'+
         '<input type="file" id="fpick" accept=".pdf,application/pdf" multiple style="display:none">'+
         '<ul class="flist" id="flist"></ul>'+

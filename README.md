@@ -34,8 +34,9 @@ server and opens the library in a native window.
   <https://developer.microsoft.com/microsoft-edge/webview2/>
 - ~750 MB free disk space
 - No Python, no internet connection, no Adobe, no browser configuration
-  required — everything is bundled in `CelicaManual.exe`, including adding
-  new PDFs and rebuilding either library via the in-app **+ Add manuals** panel
+  required — everything is bundled in `CelicaManual.exe`. The factory manuals
+  are already in the library. A rare **Add missing manuals** panel can still
+  add a later find and rebuild either library if needed.
 
 **Getting the app:**
 
@@ -91,9 +92,10 @@ Celica Repair Manuals\
 | Ref | ECU pinouts, alternator guide, Toyota Wire Harness Repair Manual (RM1022E) | General references |
 
 Each card opens the best match for your car: same year first, Toyota factory
-diagrams before the aftermarket manual. The 1991 (EWD097U) and complete 1993
-(EWD160U) Toyota books exist only in print as far as we could find — drop them
-in via **+ Add manuals** if you get scans.
+diagrams before the aftermarket manual. The factory books for this car are
+already in the library. The 1991 (EWD097U) and complete 1993 (EWD160U) Toyota
+books exist only in print as far as we could find — if you later get scans,
+drop them in via **Add missing manuals**.
 
 **Systems and variants.** Books are split automatically into one circuit per
 system using the title printed at the top of every EWD page. Each system card
@@ -125,11 +127,13 @@ version is kept for the electrical tab only.
 links to the page that shows where it is. The main search box also finds part
 codes, connector codes and fuse names (e.g. `HAZ-HORN`).
 
-## Adding more manuals
+## Adding missing manuals (rare)
 
-No Python needed. In the running app, in either tab:
+The library is already complete with the factory manuals. Keep this closed
+for normal use. Use it only if you later find a manual or page that is not
+already here. No Python needed. In the running app, in either tab:
 
-1. Click **+ Add manuals** in the left rail (under Tools).
+1. Click **Add missing manuals** in the left rail (under Just in case).
 2. Drag PDF files into the drop zone (or click to browse), then
    **Upload & check**.
 3. Resolve any conflicts (see below), click **Rebuild library** —
@@ -218,14 +222,13 @@ Your upload: 24 pages → MORE complete (+3 pages)"* or *"Your upload has
 
 ### Replace a single page
 
-The library is already complete, so this is rarely needed. It stays in
-the **Add manuals** panel for a missing page, or for a page found later
-that belongs in a manual. Open **Replace a single page, only if one is
-missing**, search for the manual by title or filename, enter the page
-number, pick a one-page replacement PDF and click **Replace page**.
-The page is swapped in place (page count is preserved; multi-page PDFs
-are rejected) — then rebuild the library to refresh search and previews.
-A whole manual found later goes in **Add PDFs**.
+This is also rare. It stays in the **Add missing manuals** panel for a
+missing page, or for a page found later that belongs in a manual. Open
+**Replace a single page, only if one is missing**, search for the manual
+by title or filename, enter the page number, pick a one-page replacement
+PDF and click **Replace page**. The page is swapped in place (page count
+is preserved; multi-page PDFs are rejected) — then rebuild the library to
+refresh search and previews. A whole manual found later goes in **Add PDFs**.
 
 ## Rebuilding from the command line (developers)
 

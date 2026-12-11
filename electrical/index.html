@@ -221,7 +221,9 @@ function buildRail(){
     placeRail("pins", "Pinned", Memory.pins(APP))+
     placeRail("recent", "Recent", Memory.recent(APP))+
     '<button class="railbtn" data-view="editions"><span>📚 Editions</span><span class="cnt">'+D.sources.length+'</span></button>'+
-    '<button class="railbtn" data-view="add"><span>+ Add manuals</span></button>';
+    '<div class="railsec">Just in case</div>'+
+    '<button class="railbtn railbtn-rare" data-view="add" title="The library is already complete. Use this only if something is missing later.">'+
+    '<span>Add missing manuals</span></button>';
   const rail=document.getElementById("rail");
   rail.innerHTML=h;
   rail.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{
@@ -690,7 +692,7 @@ function editionsHTML(){
 // ---------- add manuals ----------
 const ADDP = AddManuals.create({
   app: "electrical",
-  subtitle: "Drop in wiring-diagram books or single-circuit pages and rebuild",
+  subtitle: "The factory wiring books are already in the library. Use this only if a diagram or page is missing later.",
   files: () => [].concat(...D.sources.map(s=>s.files.map(f=>({
     title: (s.year||"?")+" "+s.pub+" — "+f, file: f, pages: (s.file_pages||{})[f]||1})))),
   overlapNoun: "circuit pages",
