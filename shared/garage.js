@@ -24,6 +24,8 @@
   };
 
   let draftId = null;
+  let confirmId = null;
+  let undo = null;
 
   function esc(s) {
     return root.Lib && root.Lib.esc ? root.Lib.esc(s) : String(s == null ? "" : s);
@@ -234,30 +236,30 @@
     const hint = suggested === "push" ? "push-button" : suggested === "dial" ? "dial" : "1992: not sure";
     return '<div class="card"><h3>' + (car.id ? "Edit car" : "New car") + '</h3><div class="inner">' +
       '<div class="formgrid">' +
-      '<label>Name</label><input id="g_name" value="' + esc(car.name || "") + '" placeholder="Name this car">' +
-      '<label>Model year</label><select id="g_year">' +
+      '<label for="g_name">Name</label><input id="g_name" value="' + esc(car.name || "") + '" placeholder="Name this car">' +
+      '<label for="g_year">Model year</label><select id="g_year">' +
         [1990, 1991, 1992, 1993].map(function (y) { return opt(y, y, car.year); }).join("") + '</select>' +
-      '<label>Model</label><select id="g_model">' +
+      '<label for="g_model">Model</label><select id="g_model">' +
         Object.keys(MODELS).map(function (k) { return opt(k, MODELS[k].label, car.model); }).join("") + '</select>' +
-      '<label>Transmission</label><select id="g_trans">' +
+      '<label for="g_trans">Transmission</label><select id="g_trans">' +
         opt("M/T", "Manual", car.trans) + opt("A/T", "Automatic", car.trans) + opt("", "Not sure", car.trans) + '</select>' +
-      '<label>Body</label><select id="g_body">' +
+      '<label for="g_body">Body</label><select id="g_body">' +
         opt("LIFTBACK", "Liftback", car.body) + opt("COUPE", "Coupe", car.body) +
         opt("CONVERTIBLE", "Convertible", car.body) + '</select>' +
-      '<label>Market</label><select id="g_market">' +
+      '<label for="g_market">Market</label><select id="g_market">' +
         opt("USA", "USA", car.market) + opt("CANADA", "Canada", car.market) + '</select>' +
-      '<label>A/C type</label><select id="g_ac">' +
+      '<label for="g_ac">A/C type</label><select id="g_ac">' +
         opt("", "Not sure / show both", car.ac) + opt("auto", "Automatic climate control", car.ac) +
         opt("manual", "Manual A/C", car.ac) + opt("none", "No A/C", car.ac) + '</select>' +
-      '<label>Blower control</label><select id="g_blower">' +
+      '<label for="g_blower">Blower control</label><select id="g_blower">' +
         opt("", "Use year default (" + hint + ")", car.blower) +
         opt("push", "Five push buttons", car.blower) +
         opt("dial", "Single dial", car.blower) + '</select>' +
-      '<label>CD player</label>' + tri("g_cd", car.cd) +
-      '<label>Power seat</label>' + tri("g_power_seat", car.power_seat) +
-      '<label>Sun roof</label>' + tri("g_sunroof", car.sunroof) +
-      '<label>Cruise control</label>' + tri("g_cruise", car.cruise) +
-      '<label>ABS</label>' + tri("g_abs", car.abs) +
+      '<label for="g_cd">CD player</label>' + tri("g_cd", car.cd) +
+      '<label for="g_power_seat">Power seat</label>' + tri("g_power_seat", car.power_seat) +
+      '<label for="g_sunroof">Sun roof</label>' + tri("g_sunroof", car.sunroof) +
+      '<label for="g_cruise">Cruise control</label>' + tri("g_cruise", car.cruise) +
+      '<label for="g_abs">ABS</label>' + tri("g_abs", car.abs) +
       '</div>' +
       '<p class="hint">1990–91 cars use five blower buttons. 1992–93 cars use a dial. Some 1992 cars have either.</p>' +
       '<div class="btnrow"><button class="btn" id="gsave">Save this car</button>' +
@@ -270,21 +272,28 @@
     const current = selected(app);
     let rows = list.map(function (car) {
       const on = current && current.id === car.id;
+      const actions = confirmId === car.id
+        ? '<span class="hint">Delete ' + esc(label(car)) + '? It leaves both tabs.</span>' +
+          '<button class="btn" data-delconfirm="' + esc(car.id) + '">Delete car</button>' +
+          '<button class="btn ghost" data-delcancel="1">Keep car</button>'
+        : '<button class="btn' + (on ? "" : " ghost") + '" data-use="' + esc(car.id) + '">' +
+          (on ? "Using here" : "Use in this tab") + '</button>' +
+          '<button class="btn ghost" data-edit="' + esc(car.id) + '">Edit</button>' +
+          '<button class="btn ghost" data-del="' + esc(car.id) + '">Delete</button>';
       return '<div class="carrow' + (on ? " on" : "") + '">' +
         '<div><b>' + esc(label(car)) + '</b><div class="gsub">' + esc(MODELS[car.model] ? MODELS[car.model].label : car.model) +
         (on ? " · used in this tab" : "") + '</div></div>' +
-        '<div class="btnrow">' +
-        '<button class="btn' + (on ? "" : " ghost") + '" data-use="' + esc(car.id) + '">' +
-          (on ? "Using here" : "Use in this tab") + '</button>' +
-        '<button class="btn ghost" data-edit="' + esc(car.id) + '">Edit</button>' +
-        '<button class="btn ghost" data-del="' + esc(car.id) + '">Delete</button></div></div>';
+        '<div class="btnrow">' + actions + '</div></div>';
     }).join("");
     if (!rows) rows = '<p class="hint">No saved cars yet. Add the car you are working on. The other tab can pick a different one.</p>';
     let form = "";
     if (draftId === "new") form = formHTML(Object.assign({id: ""}, EXAMPLE));
     else if (draftId && get(draftId)) form = formHTML(get(draftId));
+    const undoBar = undo
+      ? '<div class="banner" role="status">Deleted ' + esc(label(undo.car)) + '. <button class="btn ghost" id="gundo" type="button">Undo delete</button></div>'
+      : "";
     return '<div class="cbar"><span class="ttl">Garage</span><span class="sub">Saved cars for both tabs. This tab can use a different car than the other tab.</span></div>' +
-      '<div class="addwrap"><div class="card"><h3>Saved cars</h3><div class="inner">' + rows +
+      '<div class="addwrap">' + undoBar + '<div class="card"><h3>Saved cars</h3><div class="inner">' + rows +
       '<div class="btnrow"><button class="btn" id="gadd">Add a car</button></div></div></div>' + form + '</div>';
   }
 
@@ -322,10 +331,41 @@
     });
     rootEl.querySelectorAll("[data-del]").forEach(function (btn) {
       btn.onclick = function () {
-        remove(btn.dataset.del);
+        confirmId = btn.dataset.del;
+        onChange("edit");
+      };
+    });
+    rootEl.querySelectorAll("[data-delcancel]").forEach(function (btn) {
+      btn.onclick = function () {
+        confirmId = null;
+        onChange("edit");
+      };
+    });
+    rootEl.querySelectorAll("[data-delconfirm]").forEach(function (btn) {
+      btn.onclick = function () {
+        const id = btn.dataset.delconfirm;
+        const car = get(id);
+        if (car) {
+          undo = {
+            car: car,
+            repair: localStorage.getItem(selKey("repair")),
+            electrical: localStorage.getItem(selKey("electrical")),
+          };
+        }
+        confirmId = null;
+        remove(id);
         onChange("delete");
       };
     });
+    const undoBtn = rootEl.querySelector("#gundo");
+    if (undoBtn) undoBtn.onclick = function () {
+      if (!undo) return;
+      saveCar(undo.car);
+      if (undo.repair) localStorage.setItem(selKey("repair"), undo.repair);
+      if (undo.electrical) localStorage.setItem(selKey("electrical"), undo.electrical);
+      undo = null;
+      onChange("edit");
+    };
     const save = rootEl.querySelector("#gsave");
     if (save) {
       save.onclick = function () {

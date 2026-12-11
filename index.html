@@ -28,7 +28,18 @@
   .frames iframe.active{display:block}
   #protowarn{display:none;background:#3a2b10;color:#ffd88a;border-bottom:1px solid #5a451c;
     padding:8px 16px;font-size:13px}
-  @media(max-width:760px){.kbdhint{display:none}.shellbar h1 .full{display:none}}
+  @media(max-width:760px){
+    .kbdhint{display:none}
+    .shellbar h1 .full{display:none}
+    .shellbar{height:auto;min-height:44px;flex-wrap:wrap;padding:8px 12px;gap:8px}
+    .tabs{height:auto;flex:1 1 auto;flex-wrap:wrap}
+    .tab{padding:8px 10px}
+  }
+  @media(max-width:420px){
+    .shellbar h1{white-space:normal;font-size:14px}
+    .tabs{width:100%}
+    .tab{flex:1;justify-content:center}
+  }
 </style>
 </head>
 <body>
@@ -80,7 +91,11 @@ function show(app){
   current = app;
   const f = frameFor(app);
   Object.entries(frames).forEach(([k,v])=>v.el.classList.toggle("active", k===app));
-  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.app===app));
+  document.querySelectorAll(".tab").forEach(t=>{
+    const on = t.dataset.app===app;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-current", on ? "page" : "false");
+  });
   document.title = "ST185 Celica — "+APPS[app].title;
   try{ localStorage.setItem("shell.app", app); }catch(e){}
   if(f.ready) f.el.contentWindow.focus();

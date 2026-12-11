@@ -109,7 +109,7 @@
       "refersTo": "button-primary",
       "description": "Main action, such as rebuild or confirm.",
       "html": "<button class=\"ds-btn-primary\">Rebuild library</button>",
-      "css": ".ds-btn-primary { display: inline-block; background: #e5484d; color: #fff; padding: 7px 13px; border-radius: 8px; font-weight: 600; font-size: 13px; border: none; cursor: pointer; white-space: nowrap; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; } .ds-btn-primary:hover { filter: brightness(1.08); } .ds-btn-primary:disabled { opacity: .45; cursor: default; filter: none; }"
+      "css": ".ds-btn-primary { display: inline-block; background: #b4232a; color: #fff; padding: 7px 13px; border-radius: 8px; font-weight: 600; font-size: 13px; border: none; cursor: pointer; white-space: nowrap; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; } .ds-btn-primary:hover { filter: brightness(1.08); } .ds-btn-primary:disabled { opacity: .45; cursor: default; filter: none; }"
     },
     {
       "name": "Ghost Button",

@@ -207,7 +207,8 @@ The look is flat and bordered. Depth shows up only when something floats above t
 A cool dark palette with a small set of status colors. Most of the screen is night bay, tool panel, and raised panel. Color is used to name a state or a category.
 
 ### Primary
-- **Celica red** (#e5484d): The car name in the repair header, the repair tab marker, the repair car-filter when it is on, and the main action button.
+- **Celica red** (#e5484d): The car name in the repair header, the repair tab marker, and the repair car-filter when it is on.
+- **Action red** (#b4232a): The fill behind white text on the main action button, dark enough for that text to stay readable.
 
 ### Secondary
 - **Diagram amber** (#e3b341): The electrical identity. It colors the electrical car name, the active rail marker, card hover borders, chips that are on, feature numbers, and location codes.
