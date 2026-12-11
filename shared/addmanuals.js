@@ -39,7 +39,7 @@ window.AddManuals = (function(){
         '<p class="note">Adding manuals needs the app server. Close this window and run '+
         '<b>CelicaManual.exe</b>, then open “+ Add manuals” again.</p></div></div>';
       h+='<div class="card"><h3>1 · Add PDFs</h3><div class="inner">'+
-        '<div class="dropzone" id="drop">Drag &amp; drop PDF files here<br>or <b>click to browse</b></div>'+
+        '<button type="button" class="dropzone" id="drop">Drag &amp; drop PDF files here<br>or <b>click to browse</b></button>'+
         '<input type="file" id="fpick" accept=".pdf,application/pdf" multiple style="display:none">'+
         '<ul class="flist" id="flist"></ul>'+
         '<div class="btnrow">'+
@@ -55,16 +55,23 @@ window.AddManuals = (function(){
         'the page number, and a one-page replacement PDF.</p>'+
         '<div class="rp-row">'+
           '<div class="rpsearchwrap">'+
-            '<input type="text" id="rpsearch" placeholder="Search manuals by title or filename…" autocomplete="off">'+
+            '<input type="text" id="rpsearch" aria-label="Search manuals to replace a page" placeholder="Search manuals by title or filename…" autocomplete="off">'+
             '<div class="rplist" id="rplist"></div>'+
           '</div>'+
-          '<input type="number" id="rppage" min="1" placeholder="Page #" style="width:92px" disabled>'+
+          '<input type="number" id="rppage" min="1" aria-label="Page number to replace" placeholder="Page #" style="width:92px" disabled>'+
           '<button class="btn ghost" id="rppick">Choose PDF…</button>'+
           '<input type="file" id="rpfile" accept=".pdf,application/pdf" style="display:none">'+
           '<button class="btn" id="rpgo" disabled>Replace page</button>'+
         '</div>'+
         '<div class="sub" id="rpsel" style="margin-top:8px"></div>'+
         '<div class="sub" id="rpmsg" style="margin-top:6px"></div>'+
+        '<div class="conflict" id="rpconfirm" hidden>'+
+          '<div class="cf-name" id="rpconfirmtext"></div>'+
+          '<div class="btnrow">'+
+            '<button type="button" class="btn" id="rpconfirmgo">Replace this page</button>'+
+            '<button type="button" class="btn ghost" id="rpkeep">Keep current page</button>'+
+          '</div>'+
+        '</div>'+
         '</div></div>';
       h+='<div class="card"><h3>3 · Rebuild library</h3><div class="inner">'+
         '<p class="hint">'+esc(cfg.rebuildHint)+'</p>'+
@@ -261,12 +268,12 @@ window.AddManuals = (function(){
         if(!s){rl.style.display="none"; return;}
         hits=cfg.files().filter(r=>(r.title+" "+r.file).toLowerCase().includes(s)).slice(0,8);
         rl.innerHTML=hits.length?hits.map((r,i)=>
-          '<div data-i="'+i+'">'+esc(r.title)+
-          ' <span class="rpfile">'+esc(r.file)+' · '+r.pages+'p</span></div>').join("")
+          '<button type="button" data-i="'+i+'">'+esc(Lib.displayTitle?Lib.displayTitle(r):r.title)+
+          ' <span class="rpfile">'+esc(r.file)+' · '+r.pages+'p</span></button>').join("")
           :'<div style="color:var(--muted);cursor:default">No match</div>';
         rl.style.display="block";
         rl.querySelectorAll("[data-i]").forEach(el=>el.onclick=()=>{
-          RP.rec=hits[+el.dataset.i]; rs.value=RP.rec.title;
+          RP.rec=hits[+el.dataset.i]; rs.value=Lib.displayTitle?Lib.displayTitle(RP.rec):RP.rec.title;
           rl.style.display="none"; pg.value=""; drawRp();
         });
       };
@@ -277,7 +284,20 @@ window.AddManuals = (function(){
         const f=rf.files[0]; rf.value="";
         if(f&&/\.pdf$/i.test(f.name)){RP.file=f;} drawRp();
       };
-      c.querySelector("#rpgo").onclick=replacePage;
+      c.querySelector("#rpgo").onclick=()=>{
+        const n=parseInt(pg.value,10);
+        const box=c.querySelector("#rpconfirm");
+        const text=c.querySelector("#rpconfirmtext");
+        if(!box||!RP.rec||!RP.file) return;
+        text.textContent="Replace page "+n+" of "+RP.rec.file+" with "+RP.file.name+"? The current page will be overwritten.";
+        box.hidden=false;
+        c.querySelector("#rpkeep").focus();
+      };
+      c.querySelector("#rpkeep").onclick=()=>{ c.querySelector("#rpconfirm").hidden=true; };
+      c.querySelector("#rpconfirmgo").onclick=()=>{
+        c.querySelector("#rpconfirm").hidden=true;
+        replacePage();
+      };
     }
 
     function wire(c){

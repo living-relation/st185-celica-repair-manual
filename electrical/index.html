@@ -46,14 +46,16 @@
   .loclink:hover{text-decoration:underline}
   .mini{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);
     padding:6px 9px;border-radius:7px;font-size:12px;margin-bottom:8px}
-  .mini:focus{outline:none;border-color:var(--amber)}
+  .mini:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber)}
   .matrix{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
   .matrix th,.matrix td{border:1px solid var(--line);padding:5px 6px;text-align:center}
   .matrix th{background:var(--panel2);color:var(--muted);font-weight:600;font-size:11px}
   .matrix td.hit{cursor:pointer;color:var(--accent2)}
   .matrix td.hit:hover{background:#12251a}
   .matrix td.cur{background:#3a2e0e;color:#ffe08a}
-  .matrix td.miss{color:#55606c}
+  .matrix td.miss{color:var(--muted)}
+  .matrix td.hit{padding:0}
+  .matrix button.matrixhit{display:block;width:100%;padding:5px 6px;color:var(--accent2)}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 8px 8px 0}
   .seg button{background:var(--panel2);border:none;color:var(--muted);padding:6px 11px;font-size:12px;cursor:pointer}
   .seg button+button{border-left:1px solid var(--line)}
@@ -93,9 +95,10 @@
     <span class="stats" id="stats"></span>
   </div>
   <div class="toolbar">
-    <input id="q" placeholder="Search systems, components (A34), connectors (IE1), fuses (HAZ-HORN)…  (press /)">
-    <select id="fed" title="Limit to one wiring-diagram edition"></select>
-    <button class="tglbtn" id="fcar" title="Show only circuits that fit the car picked in this tab">Pick a car</button>
+    <input id="q" aria-label="Search wiring diagrams" placeholder="Search systems, components (A34), connectors (IE1), fuses (HAZ-HORN)…  (press /)">
+    <label class="flabel" for="fed">Edition</label>
+    <select id="fed" aria-label="Edition" title="Limit to one wiring-diagram edition"></select>
+    <button class="tglbtn" id="fcar" title="Show only circuits that fit the car picked in this tab">Car filter</button>
   </div>
 </header>
 <div id="protowarn">⚠ Opened as a plain file — the in-app PDF viewer needs the local server.
@@ -107,6 +110,7 @@
 <div id="pv"><img alt=""><span class="cap"></span></div>
 
 <script src="../shared/search.js"></script>
+<script src="../shared/titles.js"></script>
 <script src="../shared/preview.js"></script>
 <script src="../shared/pdfnav.js"></script>
 <script src="../shared/memory.js"></script>
@@ -201,9 +205,9 @@ function openSystem(key){ if(SYS[key]) openCircuit(bestCircuit(key).id); }
 function locLink(loc, label){
   if(!loc.circuit||!BY_ID[loc.circuit]) return '<span class="loclink" style="color:var(--muted);cursor:default">p.'+loc.printed+'</span>';
   const t=BY_ID[loc.circuit];
-  return '<span class="loclink" data-open="'+esc(loc.circuit)+'" data-page="'+loc.page+'" '+
+  return '<button type="button" class="loclink" data-open="'+esc(loc.circuit)+'" data-page="'+loc.page+'" '+
     'data-pv="'+pageThumb(loc.circuit,loc.page)+'" data-pvcap="'+esc(t.name+" — p."+loc.printed)+'">'+
-    esc(label||("p."+loc.printed))+'</span>';
+    esc(label||("p."+loc.printed))+'</button>';
 }
 
 // ---------- rail ----------
@@ -278,8 +282,9 @@ function syncCarButton(){
   const btn=document.getElementById("fcar");
   const car=carNow();
   if(!car && state.carOnly){ state.carOnly=false; Memory.setFlag(APP, "carOnly", "0"); }
-  btn.textContent=car?Garage.label(car):"Pick a car";
+  btn.textContent=car?((state.carOnly?"Filter on: ":"Filter off: ")+Garage.label(car)):"Car filter";
   btn.classList.toggle("on", !!(state.carOnly && car));
+  btn.setAttribute("aria-pressed", state.carOnly && car ? "true" : "false");
   btn.title=car
     ? "This tab only. Show circuits that fit "+Garage.label(car)+". The repair tab keeps its own car."
     : "Save a car in the garage, then this tab can filter to it.";
@@ -290,8 +295,8 @@ function placeHTML(kind){
   const head='<div class="cbar"><span class="ttl">'+title+'</span><span class="sub">'+items.length+' in this tab</span></div>';
   if(!items.length) return head+'<div class="empty">Nothing here yet. Open a circuit, or pin it from the page.</div>';
   const cards=items.filter(item=>BY_ID[item.id]).map(item=>{
-    return '<div class="gcard" data-id="'+esc(item.id)+'" data-page="'+(item.page||'')+'"><div class="gmeta"><div class="gtitle">'+
-      esc(item.title)+'</div><div class="gsub">'+(item.page?'Page '+item.page:'Start of circuit')+'</div></div></div>';
+    return '<button type="button" class="gcard" data-id="'+esc(item.id)+'" data-page="'+(item.page||'')+'"><div class="gmeta"><div class="gtitle">'+
+      esc(item.title)+'</div><div class="gsub">'+(item.page?'Page '+item.page:'Start of circuit')+'</div></div></button>';
   }).join("");
   return head+'<div class="gridwrap"><div class="grid">'+cards+'</div></div>';
 }
@@ -327,10 +332,10 @@ function gridHTML(){
     if(locs.length){
       h+='<div class="locstrip"><div class="lh">Component / connector locations</div>'+locs.map(l=>{
         const loc=l.loc.find(x=>x.circuit)||l.loc[0]||{};
-        return '<span class="lochit" '+(loc.circuit?'data-open="'+esc(loc.circuit)+'" data-page="'+loc.page+'" '+
+        return '<'+(loc.circuit?'button type="button"':'span')+' class="lochit" '+(loc.circuit?'data-open="'+esc(loc.circuit)+'" data-page="'+loc.page+'" '+
           'data-pv="'+pageThumb(loc.circuit,loc.page)+'" data-pvcap="'+esc(l.code+" — "+l.name)+'"':'')+'>'+
           '<span class="code">'+esc(l.code)+'</span>'+hi(l.name)+
-          '<span class="src">'+esc((SRC[l.source]||{}).year||l.source)+(loc.printed?" p."+loc.printed:"")+'</span></span>';
+          '<span class="src">'+esc((SRC[l.source]||{}).year||l.source)+(loc.printed?" p."+loc.printed:"")+'</span></'+(loc.circuit?'button':'span')+'>';
       }).join("")+'</div>';
     }
   }
@@ -351,7 +356,7 @@ function gridHTML(){
     const years=[...new Set(list.map(c=>c.year).filter(Boolean))].sort();
     const variants=new Set(list.map(c=>c.source+"|"+c.variant)).size;
     const blowers=[...new Set([].concat(...list.map(c=>(c.applies.blower||[]))))];
-    h+='<div class="gcard" data-sys="'+esc(s.key)+'" data-id="'+esc(opener.id)+'" data-page="'+(hit&&hit.page?hit.page:'')+'">'+
+    h+='<button type="button" class="gcard" data-sys="'+esc(s.key)+'" data-id="'+esc(opener.id)+'" data-page="'+(hit&&hit.page?hit.page:'')+'">'+
       '<div class="gthumb"><img loading="lazy" src="'+esc(opener.thumb)+'" alt="" '+
         'onerror="this.style.display=\'none\'">'+
         '<div class="bstack">'+
@@ -364,7 +369,7 @@ function gridHTML(){
           (opener.features.length!==1?'s':'')+' · '+opener.components.length+' parts</div>'+
         '<div class="gyears">'+years.map(y=>'<span class="badge b-yr">'+y+'</span>').join("")+'</div>'+
         (hit&&hit.snippet?'<div class="gsnip">'+hit.snippet+'</div>':'')+
-      '</div></div>';
+      '</div></button>';
   });
   return h+'</div></div>';
 }
@@ -413,13 +418,13 @@ function detailHTML(c, jumpPage){
   const edChips=eds.map(sid=>{
     const s=SRC[sid]||{id:sid};
     const target=bestOf(all.filter(x=>x.source===sid));
-    return '<span class="chip'+(sid===c.source?' on':'')+'" data-open="'+esc(target.id)+'">'+
-      esc(s.year||"Ref")+'<span class="yr">'+esc(s.pub||"")+(s.partial?" · partial":"")+'</span></span>';
+    return '<button type="button" class="chip'+(sid===c.source?' on':'')+'" data-open="'+esc(target.id)+'" aria-pressed="'+(sid===c.source?'true':'false')+'">'+
+      esc(s.year||"Ref")+'<span class="yr">'+esc(s.pub||"")+(s.partial?" · partial":"")+'</span></button>';
   }).join("");
   const sib=all.filter(x=>x.source===c.source);
   const varChips=sib.length>1?sib.map(x=>
-    '<span class="chip'+(x.id===c.id?' on':'')+'" data-open="'+esc(x.id)+'" title="'+esc(x.title)+'">'+
-      esc(x.variant||"Base")+(carNow()&&fits(x)?' ✓':'')+'</span>').join(""):"";
+    '<button type="button" class="chip'+(x.id===c.id?' on':'')+'" data-open="'+esc(x.id)+'" aria-pressed="'+(x.id===c.id?'true':'false')+'" title="'+esc(x.title)+'">'+
+      esc(x.variant||"Base")+(carNow()&&fits(x)?' ✓':'')+'</button>').join(""):"";
   const why=misfit(c);
   const picked=carNow();
   const fitLine=!picked?'':
@@ -450,7 +455,7 @@ function detailHTML(c, jumpPage){
       (varChips?'<div class="chips"><span class="lbl">Variant</span>'+varChips+'</div>':'')+'</div>'+
     '<div class="dmeta">'+applyBadges(c)+
       '<span>'+c.pages+' page'+(c.pages!==1?'s':'')+(c.printed?' · manual p.'+c.printed[0]+(c.printed[1]!==c.printed[0]?'–'+c.printed[1]:''):'')+'</span>'+
-      '<span style="color:#63707d">'+esc(src.title||c.source)+' · '+esc(c.file)+'</span></div>'+
+      '<span class="fname">'+esc(src.title||c.source)+' · '+esc(c.file)+'</span></div>'+
     fitLine+
     '</div>'+
     '<div class="dsplit">'+
@@ -468,17 +473,17 @@ function featuresCard(c){
     h+='<p class="hint">Each feature the manual describes for this circuit — click to jump to its explanation.</p>';
     c.features.forEach(f=>{
       const dim = sel && f.blower.length && !f.blower.includes(sel);
-      h+='<div class="feat'+(dim?' dim':'')+'" data-goto="'+f.page+'">'+
+      h+='<button type="button" class="feat'+(dim?' dim':'')+'" data-goto="'+f.page+'">'+
         '<span class="n">'+f.n+'.</span><span class="t">'+esc(f.title)+' '+blowerBadge(f.blower)+'</span>'+
-        '<span class="pg">p.'+f.page+'</span></div>';
+        '<span class="pg">p.'+f.page+'</span></button>';
     });
   }
   const tags=Object.entries(c.page_tags||{});
   if(tags.length){
     h+='<p class="hint" style="margin:10px 0 6px">Pages that only apply to one variant:</p>';
     tags.forEach(([pg,t])=>{
-      h+='<div class="feat" data-goto="'+pg+'"><span class="n">▸</span><span class="t">'+esc(t.label)+' '+
-        blowerBadge(t.blower)+'</span><span class="pg">p.'+pg+'</span></div>';
+      h+='<button type="button" class="feat" data-goto="'+pg+'"><span class="n">▸</span><span class="t">'+esc(t.label)+' '+
+        blowerBadge(t.blower)+'</span><span class="pg">p.'+pg+'</span></button>';
     });
   }
   return h+'</div></div>';
@@ -487,7 +492,7 @@ function componentsCard(c){
   if(!c.components.length) return "";
   let h='<div class="card"><h3>Components ('+c.components.length+')</h3><div class="inner">'+
     '<p class="hint">Part codes from the diagram’s parts-location table. Click a page to see where the part sits; hover to preview.</p>'+
-    (c.components.length>10?'<input class="mini" id="cfilter" placeholder="Filter components…">':'')+
+    (c.components.length>10?'<input class="mini" id="cfilter" aria-label="Filter components" placeholder="Filter components…">':'')+
     '<table class="ctable" id="ctable">';
   c.components.forEach(x=>{
     h+='<tr data-f="'+esc((x.code+" "+x.name).toLowerCase())+'"><td class="code">'+esc(x.code)+'</td>'+
@@ -526,16 +531,16 @@ function refsCard(c){
     '<p class="hint">Pages this circuit refers to. Hover to preview, click to open.</p><div class="reflist">'+
     c.refs.map(r=>{
       const t=BY_ID[r.circuit];
-      return '<span class="refbtn" data-open="'+esc(r.circuit)+'" data-page="'+r.page+'" '+
+      return '<button type="button" class="refbtn" data-open="'+esc(r.circuit)+'" data-page="'+r.page+'" '+
         'data-pv="'+pageThumb(r.circuit,r.page)+'" data-pvcap="'+esc(t.name+" — p."+r.printed)+'">'+
-        esc(t.name)+'<span class="pg">p.'+r.printed+'</span></span>';
+        esc(t.name)+'<span class="pg">p.'+r.printed+'</span></button>';
     }).join("")+'</div></div></div>';
 }
 function repairCard(sys){
   if(!sys.repair||!sys.repair.length) return "";
   return '<div class="card"><h3>Repair manual</h3><div class="inner">'+
     '<p class="hint">Related procedures and bulletins in the repair-manual app.</p>'+
-    sys.repair.map(r=>'<span class="xlink" data-repair="'+esc(r.id)+'">🔧 '+esc(r.title)+'</span>').join("")+
+    sys.repair.map(r=>'<button type="button" class="xlink" data-repair="'+esc(r.id)+'">🔧 '+esc(Lib.humanTitle(r.title))+'</button>').join("")+
     '</div></div>';
 }
 
@@ -560,8 +565,8 @@ function hvacCard(c){
       h+='<tr><th>'+l+' · '+bl+'</th>'+eds.map(s=>{
         const hit=CIRC.find(x=>x.source===s.id && x.system===k && (x.applies.blower||[]).includes(b));
         if(!hit) return '<td class="miss">—</td>';
-        return '<td class="hit'+(hit.id===c.id&&b===curBl?' cur':'')+'" data-open="'+esc(hit.id)+'" data-bl="'+b+'" '+
-          'title="'+esc(hit.title)+'">✓'+(hit.printed?' p.'+hit.printed[0]:'')+'</td>';
+        return '<td class="hit'+(hit.id===c.id&&b===curBl?' cur':'')+'"><button type="button" class="matrixhit" data-open="'+esc(hit.id)+'" data-bl="'+b+'" '+
+          'title="'+esc(hit.title)+'">✓'+(hit.printed?' p.'+hit.printed[0]:'')+'</button></td>';
       }).join("")+'</tr>';
     });
   });
@@ -575,8 +580,8 @@ function hvacCard(c){
   const more = others.length ? '<p class="hint" style="margin:10px 0 4px">Other '+esc((SRC[c.source]||{}).year||"")+
     ' circuits with blower-dependent wiring:</p>'+others.map(x=>{
       const pg=Object.entries(x.page_tags).find(([,t])=>t.blower&&t.blower.length)[0];
-      return '<span class="xlink" data-open="'+esc(x.id)+'" data-page="'+pg+'">'+esc(x.name+(x.variant?" — "+x.variant:""))+
-        ' <span class="loclink">p.'+pg+'</span></span>';
+      return '<button type="button" class="xlink" data-open="'+esc(x.id)+'" data-page="'+pg+'">'+esc(x.name+(x.variant?" — "+x.variant:""))+
+        ' <span class="loclink">p.'+pg+'</span></button>';
     }).join("") : '';
   return h+note+more+'</div></div>';
 }
@@ -631,7 +636,7 @@ const KIND_NAME={part:"Part / component", joint:"Harness joint connector", junct
 function locationsHTML(){
   return '<div class="cbar"><span class="ttl">Locations index</span><span class="sub">Where every part, '+
     'harness joint, junction block and relay block is — from each edition’s routing and relay-location pages</span></div>'+
-    '<div class="loctoolbar"><input id="lq" placeholder="Search code or name, e.g. A34, IE1, blower…" value="'+esc(LOC.q)+'">'+
+    '<div class="loctoolbar"><input id="lq" aria-label="Search locations" placeholder="Search code or name, e.g. A34, IE1, blower…" value="'+esc(LOC.q)+'">'+
     '<select id="lk"><option value="">All kinds</option>'+Object.entries(KIND_NAME).map(([k,v])=>
       '<option value="'+k+'"'+(LOC.kind===k?' selected':'')+'>'+v+'</option>').join("")+'</select>'+
     '<select id="le"><option value="">All editions</option>'+D.sources.map(s=>

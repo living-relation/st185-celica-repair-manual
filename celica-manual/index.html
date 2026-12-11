@@ -37,15 +37,16 @@
     <span class="stats" id="stats"></span>
   </div>
   <div class="toolbar">
-    <input id="q" placeholder="Search procedures, parts, specs…  (press /)">
-    <select id="fengine">
+    <input id="q" aria-label="Search repair sections" placeholder="Search procedures, parts, specs…  (press /)">
+    <label class="flabel" for="fengine">Engine</label>
+    <select id="fengine" aria-label="Engine">
       <option value="">All engines</option>
       <option value="3sgte">3S-GTE (turbo)</option>
       <option value="5sfe">5S-FE</option>
-      <option value="both">Shared</option>
-      <option value="na">Non-engine</option>
+      <option value="both">Shared by 3S-GTE and 5S-FE</option>
+      <option value="na">Not engine-specific</option>
     </select>
-    <button class="tglbtn" id="fcar" title="Show only sections that fit the car picked in this tab">Pick a car</button>
+    <button class="tglbtn" id="fcar" title="Show only sections that fit the car picked in this tab">Car filter</button>
   </div>
 </header>
 <div id="protowarn">⚠ Opened as a plain file — the in-app PDF viewer needs the local server.
@@ -57,6 +58,7 @@
 <div id="pv"><img alt=""><span class="cap"></span></div>
 
 <script src="../shared/search.js"></script>
+<script src="../shared/titles.js"></script>
 <script src="../shared/preview.js"></script>
 <script src="../shared/pdfnav.js"></script>
 <script src="../shared/memory.js"></script>
@@ -124,7 +126,7 @@ function openSection(id,page){
   if(!BY_ID[id]) return;
   state.sel=id; state.view="detail"; state.page=page||null;
   Lib.hidePreview();
-  Memory.pushRecent(APP, {id:id, title:BY_ID[id].title, page:page||null});
+  Memory.pushRecent(APP, {id:id, title:Lib.displayTitle(BY_ID[id]), page:page||null});
   render();
 }
 
@@ -158,7 +160,7 @@ function placeRail(view, label, items){
   items.slice(0, 5).forEach(item=>{
     if(!BY_ID[item.id]) return;
     h+='<button class="railbtn" data-open="'+esc(item.id)+'" data-page="'+(item.page||'')+'">'+
-      '<span>'+esc(item.title)+(item.page?' p.'+item.page:'')+'</span></button>';
+      '<span>'+esc(Lib.displayTitle(BY_ID[item.id]))+(item.page?' p.'+item.page:'')+'</span></button>';
   });
   return h;
 }
@@ -205,8 +207,9 @@ function syncCarButton(){
   const btn=document.getElementById("fcar");
   const car=Garage.selected(APP);
   if(!car && state.carOnly){ state.carOnly=false; Memory.setFlag(APP, "carOnly", "0"); }
-  btn.textContent = car ? Garage.label(car) : "Pick a car";
+  btn.textContent = car ? ((state.carOnly ? "Filter on: " : "Filter off: ") + Garage.label(car)) : "Car filter";
   btn.classList.toggle("on", !!(state.carOnly && car));
+  btn.setAttribute("aria-pressed", state.carOnly && car ? "true" : "false");
   btn.title = car
     ? "This tab only. Show sections that fit "+Garage.label(car)+". The electrical tab keeps its own car."
     : "Save a car in the garage, then this tab can filter to it.";
@@ -219,9 +222,9 @@ function placeHTML(kind){
   if(!items.length) return head+'<div class="empty">Nothing here yet. Open a section, or pin it from the page.</div>';
   const cards=items.filter(item=>BY_ID[item.id]).map(item=>{
     const r=BY_ID[item.id];
-    return '<div class="gcard" data-id="'+esc(r.id)+'" data-page="'+(item.page||'')+'">'+
-      '<div class="gmeta"><div class="gtitle">'+esc(r.title)+'</div>'+
-      '<div class="gsub">'+(item.page?'Page '+item.page:'Start of section')+'</div></div></div>';
+    return '<button type="button" class="gcard" data-id="'+esc(r.id)+'" data-page="'+(item.page||'')+'">'+
+      '<div class="gmeta"><div class="gtitle">'+esc(Lib.displayTitle(r))+'</div>'+
+      '<div class="gsub">'+(item.page?'Page '+item.page:'Start of section')+'</div></div></button>';
   }).join("");
   return head+'<div class="gridwrap"><div class="grid">'+cards+'</div></div>';
 }
@@ -264,14 +267,14 @@ function gridHTML(torqueOnly){
     const sub=torqueOnly
       ? 'Table p.'+r.torque_table_pages.join(', p.')
       : esc(r.system)+(r.code?' · '+esc(r.code):'')+' · '+r.pages+'p';
-    cards+='<div class="gcard" data-id="'+esc(r.id)+'" data-page="'+jp+'">'+
-      '<div class="gthumb"><img loading="lazy" src="'+thumbHref(r)+'" alt="'+esc(r.title)+'" '+
+    cards+='<button type="button" class="gcard" data-id="'+esc(r.id)+'" data-page="'+jp+'">'+
+      '<div class="gthumb"><img loading="lazy" src="'+thumbHref(r)+'" alt="'+esc(Lib.displayTitle(r))+'" '+
         'onerror="this.style.display=\'none\';this.parentNode.insertAdjacentHTML(\'beforeend\',\'<div class=ph>No preview</div>\')">'+
         badges+'</div>'+
-      '<div class="gmeta"><div class="gtitle">'+hi(r.title)+'</div>'+
+      '<div class="gmeta"><div class="gtitle">'+hi(Lib.displayTitle(r))+'</div>'+
         '<div class="gsub">'+sub+'</div>'+
         (hit&&hit.snippet?'<div class="gsnip">'+hit.snippet+'</div>':'')+
-      '</div></div>';
+      '</div></button>';
   });
   return head+'<div class="gridwrap"><div class="grid">'+cards+'</div></div>';
 }
@@ -284,13 +287,13 @@ function wireGrid(c){
 
 // ---------- detail ----------
 function tqSource(rr,kind){
-  let h='<div class="tqsrc"><span class="tqsrc-name"><b>Torque ref</b> — '+esc(rr.title)+
+  let h='<div class="tqsrc"><span class="tqsrc-name"><b>Torque ref</b> — '+esc(Lib.displayTitle(rr))+
     ' <span class="kind">('+kind+')</span></span><div class="tqgrid">';
   rr.torque_table_pages.forEach(p=>{
-    h+='<div class="tqcard" data-open="'+esc(rr.id)+'" data-page="'+p+'">'+
+    h+='<button type="button" class="tqcard" data-open="'+esc(rr.id)+'" data-page="'+p+'">'+
       '<img loading="lazy" src="'+pageThumb(rr.id,p)+'" alt="torque table page '+p+'" '+
       'onerror="this.style.display=\'none\'">'+
-      '<span class="cap">p.'+p+'</span></div>';
+      '<span class="cap">p.'+p+'</span></button>';
   });
   return h+'</div></div>';
 }
@@ -307,10 +310,10 @@ function detailHTML(r,jumpPage){
       if(x.target && BY_ID[x.target]){
         const t=BY_ID[x.target];
         const code=(x.approx?"~":"")+x.code;
-        refs+='<span class="refbtn'+(x.approx?' approx':'')+'" data-open="'+esc(x.target)+'" data-page="'+(x.page||'')+'"'+
+        refs+='<button type="button" class="refbtn'+(x.approx?' approx':'')+'" data-open="'+esc(x.target)+'" data-page="'+(x.page||'')+'"'+
           (x.approx?' title="nearest page — exact page not in this set"':'')+
-          (x.page?' data-pv="'+pageThumb(x.target,x.page)+'" data-pvcap="'+esc(t.title)+' — p.'+x.page+' ('+esc(code)+')"':'')+
-          '>'+esc(t.title)+'<span class="pg">'+esc(code)+'</span></span>';
+          (x.page?' data-pv="'+pageThumb(x.target,x.page)+'" data-pvcap="'+esc(Lib.displayTitle(t))+' — p.'+x.page+' ('+esc(code)+')"':'')+
+          '>'+esc(Lib.displayTitle(t))+'<span class="pg">'+esc(code)+'</span></button>';
       } else {
         const sys=x.system||"";
         const pfx=x.code.split("-")[0];
@@ -345,14 +348,14 @@ function detailHTML(r,jumpPage){
   const wiring=(window.EWD_LINKS||{})[r.id]||[];
   const ewd=wiring.length?'<div class="card"><h3>Wiring diagrams</h3><div class="inner">'+
     '<p class="hint">Circuits for this system in the Electrical app — opens the edition that matches your car.</p>'+
-    '<div class="reflist">'+wiring.map(w=>'<span class="refbtn" data-ewd="'+esc(w.system)+'">⚡ '+esc(w.name)+'</span>').join("")+
+    '<div class="reflist">'+wiring.map(w=>'<button type="button" class="refbtn" data-ewd="'+esc(w.system)+'">⚡ '+esc(w.name)+'</button>').join("")+
     '</div></div></div>':'';
 
   return ''+
       '<div class="detail'+(state.infoOpen?'':' fold')+'">'+
       '<div class="dtop"><div class="row1">'+
         '<button class="btn ghost" id="back">← Sections</button>'+
-        '<h2>'+esc(r.title)+'</h2>'+
+        '<h2>'+esc(Lib.displayTitle(r))+'</h2>'+
         '<button class="btn ghost" id="pin">'+(Memory.isPinned(APP, r.id, jumpPage)?'Unpin':'Pin')+'</button>'+
         '<button class="btn ghost" id="fold">'+(state.infoOpen?'Hide details':'Show details')+'</button>'+
         '<a class="btn" href="'+viewerSrc(r,jumpPage)+'" target="_blank" rel="noopener">Open in new tab ↗</a>'+
@@ -364,10 +367,10 @@ function detailHTML(r,jumpPage){
         (r.engine==="3sge"?'<span class="badge b-3sge">3S-GE</span>':'')+
         (r.engine==="4afe"?'<span class="badge b-4afe">4A-FE</span>':'')+
         (r.book?'<span class="badge b-book">From '+esc(r.book)+'</span>':'')+
-        '<span>'+r.pages+' pages</span><span style="color:#63707d">'+esc(r.file)+'</span>'+
+        '<span>'+r.pages+' pages</span><span class="fname">'+esc(r.file)+'</span>'+
       '</div>'+fitNote(r)+'</div>'+
       '<div class="dsplit">'+
-        '<div class="pdfpane"><iframe id="viewer" src="'+viewerSrc(r,jumpPage)+'" title="'+esc(r.title)+' PDF"></iframe></div>'+
+        '<div class="pdfpane"><iframe id="viewer" src="'+viewerSrc(r,jumpPage)+'" title="'+esc(Lib.displayTitle(r))+' PDF"></iframe></div>'+
         '<div class="infopane">'+ewd+tq+refs+'</div>'+
       '</div>'+
     '</div>';
@@ -384,7 +387,7 @@ function wireDetail(c, jumpPage){
   c.querySelector("#back").onclick=()=>{state.view="grid";state.sel=null;render();};
   c.querySelector("#pin").onclick=()=>{
     const r=BY_ID[state.sel];
-    const on=Memory.togglePin(APP, {id:r.id, title:r.title, page:jumpPage||null});
+    const on=Memory.togglePin(APP, {id:r.id, title:Lib.displayTitle(r), page:jumpPage||null});
     c.querySelector("#pin").textContent=on?"Unpin":"Pin";
     buildRail();
     syncRail();
