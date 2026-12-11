@@ -1,7 +1,7 @@
 # STATE (max 30 lines, overwrite only)
 Repo: st185-celica-repair-manual
 Branch: main
-Last_Verified_SHA: none
+Last_Verified_SHA: 6ab92e5
 Updated: 2026-12-11 -- Cursor
 
 ## Current Goal
@@ -13,7 +13,7 @@ Updated: 2026-12-11 -- Cursor
 - Detail: none
 
 ## Next Single Step
-- [NEXT] Merge the workstation-core state-init batch on feat/st185-celica-repair-manual when CI is green
+- [NEXT] Next polish from BACKLOG: narrow search, narrow rail, or overwrite-button safety
 
 ## Pointers
 - Branch_States: generated (state_manager.py branches)
