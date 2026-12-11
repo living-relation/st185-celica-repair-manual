@@ -50,9 +50,22 @@ window.AddManuals = (function(){
         '<div id="conflicts"></div>'+
         '<p class="hint" style="margin:10px 0 0">'+esc(cfg.checkHint)+'</p>'+
         '</div></div>';
-      h+='<div class="card"><h3>2 · Replace a single page (optional)</h3><div class="inner">'+
-        '<p class="hint">Fix one bad scan without re-uploading the whole manual: pick the manual, '+
-        'the page number, and a one-page replacement PDF.</p>'+
+      h+='<div class="card"><h3>2 · Rebuild library</h3><div class="inner">'+
+        '<p class="hint">'+esc(cfg.rebuildHint)+'</p>'+
+        '<div class="btnrow">'+
+          '<button class="btn" id="rbbtn">Rebuild library</button>'+
+          '<button class="btn" id="rlbtn" style="display:none;background:var(--accent2)">Reload app</button>'+
+          '<span class="sub" id="rbmsg"></span>'+
+        '</div>'+
+        '<div class="buildlog" id="blog" style="display:none"></div>'+
+        '</div></div>';
+      h+='<div class="card"><details class="rprare">'+
+        '<summary>Replace a single page, only if one is missing</summary>'+
+        '<div class="inner">'+
+        '<p class="hint">The library is already complete, so this is rarely needed. '+
+        'Use it only when a page is missing, or when you later find a page that belongs in a manual. '+
+        'Pick the manual, the page number, and a one-page replacement PDF. '+
+        'A whole manual found later goes in Add PDFs above.</p>'+
         '<div class="rp-row">'+
           '<div class="rpsearchwrap">'+
             '<input type="text" id="rpsearch" aria-label="Search manuals to replace a page" placeholder="Search manuals by title or filename…" autocomplete="off">'+
@@ -61,7 +74,7 @@ window.AddManuals = (function(){
           '<input type="number" id="rppage" min="1" aria-label="Page number to replace" placeholder="Page #" style="width:92px" disabled>'+
           '<button class="btn ghost" id="rppick">Choose PDF…</button>'+
           '<input type="file" id="rpfile" accept=".pdf,application/pdf" style="display:none">'+
-          '<button class="btn" id="rpgo" disabled>Replace page</button>'+
+          '<button class="btn ghost" id="rpgo" disabled>Replace page</button>'+
         '</div>'+
         '<div class="sub" id="rpsel" style="margin-top:8px"></div>'+
         '<div class="sub" id="rpmsg" style="margin-top:6px"></div>'+
@@ -72,16 +85,7 @@ window.AddManuals = (function(){
             '<button type="button" class="btn ghost" id="rpkeep">Keep current page</button>'+
           '</div>'+
         '</div>'+
-        '</div></div>';
-      h+='<div class="card"><h3>3 · Rebuild library</h3><div class="inner">'+
-        '<p class="hint">'+esc(cfg.rebuildHint)+'</p>'+
-        '<div class="btnrow">'+
-          '<button class="btn" id="rbbtn">Rebuild library</button>'+
-          '<button class="btn" id="rlbtn" style="display:none;background:var(--accent2)">Reload app</button>'+
-          '<span class="sub" id="rbmsg"></span>'+
-        '</div>'+
-        '<div class="buildlog" id="blog" style="display:none"></div>'+
-        '</div></div>';
+        '</div></details></div>';
       return h+'</div>';
     }
 
