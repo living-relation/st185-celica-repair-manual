@@ -1,0 +1,5 @@
+{
+  "enabledPlugins": {
+    "workstation-core@workstation-plugins": true
+  }
+}
