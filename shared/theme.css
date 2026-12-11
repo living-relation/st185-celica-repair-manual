@@ -162,6 +162,10 @@ mark{background:#5a4600;color:#ffe08a;padding:0 1px;border-radius:2px}
 .cf-verdict{font-size:12.5px;font-weight:600}
 .cf-verdict.good{color:var(--accent2)} .cf-verdict.bad{color:var(--accent)}
 .cf-verdict.warn{color:var(--amber)}
+.rprare summary{cursor:pointer;padding:10px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+.rprare summary:focus{outline:2px solid var(--blue);outline-offset:-2px}
+.rprare[open] summary{color:var(--txt);border-bottom:1px solid var(--line)}
+.rprare .inner{padding:12px 14px 14px}
 .rp-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .rp-row input{background:var(--panel2);border:1px solid var(--line);color:var(--txt);
   padding:8px 10px;border-radius:8px;font-size:13px}

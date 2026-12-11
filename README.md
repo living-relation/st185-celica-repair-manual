@@ -218,12 +218,14 @@ Your upload: 24 pages → MORE complete (+3 pages)"* or *"Your upload has
 
 ### Replace a single page
 
-Fix one bad scan without re-uploading the whole section: in the
-**Add manuals** panel, search for the manual by title or filename, enter
-the page number, pick a one-page replacement PDF and click
-**Replace page**. The page is swapped in place (page count is preserved;
-multi-page PDFs are rejected) — then rebuild the library to refresh
-search and previews.
+The library is already complete, so this is rarely needed. It stays in
+the **Add manuals** panel for a missing page, or for a page found later
+that belongs in a manual. Open **Replace a single page, only if one is
+missing**, search for the manual by title or filename, enter the page
+number, pick a one-page replacement PDF and click **Replace page**.
+The page is swapped in place (page count is preserved; multi-page PDFs
+are rejected) — then rebuild the library to refresh search and previews.
+A whole manual found later goes in **Add PDFs**.
 
 ## Rebuilding from the command line (developers)
 
