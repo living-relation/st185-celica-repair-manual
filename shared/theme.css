@@ -65,6 +65,7 @@ main{flex:1;display:flex;min-height:0}
   border:1px solid transparent;cursor:pointer;margin-bottom:2px;font-size:13px}
 .railbtn:hover{background:var(--panel2);color:var(--txt)}
 .railbtn.active{background:#1b2735;color:var(--txt);border-color:#264056;box-shadow:inset 3px 0 0 var(--blue)}
+.railmore{display:none}
 .railbtn-rare{color:#6d7a88;font-size:12px}
 .railbtn-rare:hover,.railbtn-rare.active{color:var(--muted)}
 .railbtn .cnt{font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--chip);
@@ -212,5 +213,13 @@ mark{background:#5a4600;color:#ffe08a;padding:0 1px;border-radius:2px}
   .loctable tr:first-child{display:none}
   .loctable td{border:none;padding:2px 8px}
   .pdfpane iframe{max-width:100%}
-  #q{min-width:0}
+  #q{flex:1 1 100%;width:100%;min-width:0}
+  .toolbar select{flex:1 1 140px;min-width:0}
+  .railmore{display:flex;justify-content:space-between;align-items:center;width:100%;
+    text-align:left;padding:8px 10px;border-radius:8px;background:var(--panel2);color:var(--txt);
+    border:1px solid var(--line);cursor:pointer;margin:4px 0 2px;font-size:13px;font-weight:600;
+    order:-1;position:sticky;top:0;z-index:2}
+  .railfold{display:none !important}
+  .rail.toolsopen{max-height:50vh}
+  .railcue{width:100%;color:var(--muted);font-size:12px;padding:4px 10px}
 }
