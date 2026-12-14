@@ -65,6 +65,7 @@
 <script src="../shared/garage.js"></script>
 <script src="../shared/bridge.js"></script>
 <script src="../shared/addmanuals.js"></script>
+<script src="../shared/railmore.js"></script>
 <script src="data/data.js"></script>
 <script src="../electrical/data/repair_links.js" onerror="window.EWD_LINKS={}"></script>
 <script>
@@ -155,6 +156,7 @@ function buildRail(){
   rail.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{
     openSection(b.dataset.open, b.dataset.page?parseInt(b.dataset.page,10):null);
   });
+  if(window.layoutRail) layoutRail(state.view);
 }
 function placeRail(view, label, items){
   let h='<button class="railbtn" data-view="'+view+'"><span>'+label+'</span>'+
@@ -178,6 +180,7 @@ function syncRail(){
                (b.dataset.view && b.dataset.view===state.view);
     b.classList.toggle("active",!!on);
   });
+  if(window.layoutRail) layoutRail(state.view);
 }
 
 // ---------- render ----------
