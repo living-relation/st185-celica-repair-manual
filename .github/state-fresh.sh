@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Trunk STATE freshness gate (block; the no-state-change label skips it in the workflow).
+# Trunk STATE freshness gate (block; no label skips it).
 # Template: skills/git-checker/hooks/. Decision D-2026-12-12-state-fresh-gate: a PR into the trunk that
 # changes code must also rewrite the trunk STATE.md (goal, next step, Latest_ADR, Updated line), so the
 # trunk's live state moves with every merge. The PR's last commit archives the branch STATE-<slug>.md
@@ -44,5 +44,5 @@ echo "Code changed:"
 printf '%s\n' "$code" | head -n 10 | sed 's/^/  /'
 echo "Fix: in the PR's last commit, archive the branch state file and rewrite $state from it"
 echo "  (goal, Next Single Step, Latest_ADR, Updated line; pr-closeout step 6), then push."
-echo "Nothing to record? Add the no-state-change label to the PR."
+echo "The no-state-change label is no way round this: this check does not read it, and the close-out check ignores it on a PR that changes code."
 exit 1

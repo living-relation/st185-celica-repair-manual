@@ -7,6 +7,11 @@
   "branch_mode": "integration",
   "integration_branch": "feat/st185-celica-repair-manual",
   "base_branch": "main",
+  "sweep_trigger": 2,
+  "branch_owners": [
+    "living-relation",
+    "research655"
+  ],
   "autopilot": {
     "tracker": "github",
     "spec_home": "github-issues",
@@ -23,5 +28,5 @@
     "typecheck": null,
     "ui": null
   },
-  "template_id": "da07757c9623"
+  "template_id": "1dc4dd28c050"
 }
